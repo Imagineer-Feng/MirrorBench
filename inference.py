@@ -35,6 +35,12 @@ level = args.level
 model = args.model
 tag = time.strftime("%Y%m%d-%H%M%S")
 
+if model != "random" and not os.environ.get("OPENAI_API_KEY"):
+    raise SystemExit(
+        "OPENAI_API_KEY is not set. Run `source scripts/setup_env.sh` "
+        "or export it before starting evaluation."
+    )
+
 result_dir = os.path.join("results", f"level{level}", model.replace("/", "-"), f"{body}-{hand}-{mark}")
 os.makedirs(result_dir, exist_ok=True)
 result_file = os.path.join(result_dir, f"{tag}.json")

@@ -1,5 +1,6 @@
 import numpy as np
 import re
+import os
 from action import Action
 from openai import OpenAI
 import base64
@@ -142,8 +143,13 @@ class AgentAPI(AgentBase):
         super().__init__(model, log_file)
 
         self.model = model
-        self.api_key = "your_api_key_here"  # Replace with your actual API key
-        self.base_url = "your_base_url_here"  # Replace with your actual base URL
+        self.api_key = os.environ.get("OPENAI_API_KEY")
+        if not self.api_key:
+            raise RuntimeError(
+                "OPENAI_API_KEY is not set. Run `source scripts/setup_env.sh` "
+                "or export it before starting evaluation."
+            )
+        self.base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
         self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
 
     def generate(self):
