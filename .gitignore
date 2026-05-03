@@ -1,0 +1,39 @@
+# Local editor and agent state
+.vscode/
+.idea/
+.codex
+scripts/setup_env.sh
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+.DS_Store
+
+# Project outputs
+outputs/
+logs/
+results/
+checkpoints/
+
+# Downloaded assets and Hugging Face cache
+assets/
+.hf_assets_cache/
