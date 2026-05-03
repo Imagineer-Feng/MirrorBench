@@ -29,6 +29,7 @@ Download and unzip NVIDIA Isaac Sim 4.5.0 (Standalone) from the official downloa
 https://docs.isaacsim.omniverse.nvidia.com/4.5.0/installation/download.html.
 
 Then set the environment variable `ISAACSIM_ROOT`, for example: `set ISAACSIM_ROOT="D:\isaacsim"` (Windows) or `export ISAACSIM_ROOT=/home/user/isaac-sim-4.5.0` (Linux).
+For this workspace, you can load the local environment settings with `source scripts/setup_env.sh`.
 
 ### Install Dependencies
 Run:
